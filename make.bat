@@ -2,8 +2,7 @@ taskkill /f /im MineSweeperRush.exe
 del *.exe
 del .\sdk\tools\ContentBuilder\builder\dumps\*.dmp
 rmdir release /s /q
-for /f "tokens=2 delims==" %%G in ('wmic os get localdatetime /value') do set datetime=%%G
-set version=%datetime:~0,8%
+for /f %%G in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd"') do set version=%%G
 echo const char* version = "%version%"; > version.h
 copy icon.rc icon_.rc
 powershell -Command "(Get-Content icon_.rc).replace('xxxxxxxx', '%version%') | Set-Content icon_.rc"
